@@ -26,17 +26,14 @@ is not sufficient evidence of compatibility.
 
 ## What is required before producing an IDGA smooth-idler arm
 
-1. Identify the IDGA main body, motor plate, drive gear, and idler/pivot
-   components in the source assembly.
-2. Establish the filament centerline and the smooth bearing's contact point
-   from the assembled IDGA geometry.
-3. Align the A4T smooth-idler arm to the IDGA pivot and tension screw datum;
-   then determine the required arm-profile and bearing-center changes.
-4. Check clearances through the full tension-arm range and ensure the bearing
-   contacts filament opposite the IDGA drive gear without blocking either
-   filament sensor.
-5. Export STEP/STL, inspect rendered sections, and obtain a physical fit test
-   before calling the variant compatible.
+1. Search for the source designer's notes, issues, PRs, discussions, and existing derivatives; distinguish instructions for the original IDGA variant from instructions for adapting a separate A4T dual-sensor design.
+2. Obtain or extract editable source for both designs. The A4T repo provides STEP sources; inspect the IDGA STEP assembly and identify exact body, motor plate, gears, filament path, pivot, tension screw, and bearing datums. Do not identify a moving part solely by volume or bounding box.
+3. Align the assemblies using shared, measured mechanical datums (mount pattern, motor shaft, gear axes); do not align by bounding-box center or assume the 9.25mm offset is a simple global translation.
+4. Derive the filament centerline through entry, drive gears, and exit. Verify no geometry intersects the intended filament envelope.
+5. Adapt the A4T smooth-bearing tension arm to IDGA using its actual pivot, bearing center/contact, screw axis, and full travel envelope. A blind 9.25mm translation is not acceptable.
+6. Check both sensor interfaces: D2F switch/magnet/bumper envelope, filament actuation, wire routes, and screw access; verify pre- and post-sensor trigger positions along the true filament path.
+7. Export candidate STL/STEP only after CAD checks; render sections and moving-arm clearances. Reopen the STL and validate bounds, manifoldness, and scale. Provide a candidate prototype, not “verified on GitHub,” until actual assembled CAD checks and a physical fit/filament/sensor test are recorded.
+8. Publish to the requested branch only after verification; otherwise document the blocker and never replace the branch's explicit “not validated/not ready to print” status with unverified meshes.
 
 ## Source and attribution
 
